@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "questions": [
+    {
+      "id": "q001",
+      "question": "次の方程式を解きなさい。\\(2x+3=7\\)",
+      "answer": "\\(x=2\\)",
+      "explanation": "両辺から3を引くと\\(2x=4\\)。\n両辺を2で割ると\\(x=2\\)。",
+      "estimated_time_sec": 60
+    },
+    {
+      "id": "q002",
+      "question": "次の方程式を解きなさい。\\[\\frac{x}{2}=3\\]",
+      "answer": "\\(x=6\\)",
+      "explanation": "両辺に2を掛けると\\(x=6\\)。",
+      "estimated_time_sec": 45
+    },
+    {
+      "id": "q003",
+      "question": "次の連立方程式を解きなさい。\\[\\begin{cases} x+y=5 \\\\ x-y=1 \\end{cases}\\]",
+      "answer": "\\(x=3,\\ y=2\\)",
+      "explanation": "2式を足すと\\(2x=6\\)より\\(x=3\\)。\n\\(x+y=5\\)に代入して\\(y=2\\)。",
+      "estimated_time_sec": 120
+    },
+    {
+      "id": "q004",
+      "question": "次の式を因数分解しなさい。\\(x^2-5x+6\\)",
+      "answer": "\\((x-2)(x-3)\\)",
+      "explanation": "掛けて6、足して\\(-5\\)になる2数は\\(-2\\)と\\(-3\\)。",
+      "estimated_time_sec": 90
+    },
+    {
+      "id": "q005",
+      "question": "次の二次方程式を解きなさい。\\(x^2-4x-5=0\\)",
+      "answer": "\\(x=-1,\\ 5\\)",
+      "explanation": "左辺を因数分解すると\\((x-5)(x+1)=0\\)。\nよって\\(x=5\\)または\\(x=-1\\)。",
+      "estimated_time_sec": 120
+    },
+    {
+      "id": "q006",
+      "question": "次の方程式を解きなさい。\\(3(x-2)=2x+1\\)",
+      "answer": "\\(x=7\\)",
+      "explanation": "左辺を展開すると\\(3x-6=2x+1\\)。\n移項して\\(x=7\\)。",
+      "estimated_time_sec": 75
+    },
+    {
+      "id": "q007",
+      "question": "次の式を計算しなさい。\\(\\sqrt{12}+\\sqrt{27}\\)",
+      "answer": "\\(5\\sqrt{3}\\)",
+      "explanation": "\\(\\sqrt{12}=2\\sqrt{3}\\)、\\(\\sqrt{27}=3\\sqrt{3}\\)。\nよって\\(2\\sqrt{3}+3\\sqrt{3}=5\\sqrt{3}\\)。",
+      "estimated_time_sec": 90
+    },
+    {
+      "id": "q008",
+      "question": "次の式を展開しなさい。\\((x+3)^2\\)",
+      "answer": "\\(x^2+6x+9\\)",
+      "explanation": "\\((a+b)^2=a^2+2ab+b^2\\)を使うと\\(x^2+2\\cdot 3x+9=x^2+6x+9\\)。",
+      "estimated_time_sec": 45
+    }
+  ]
+}
