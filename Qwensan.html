@@ -1,0 +1,172 @@
+<!-- File: index.html -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>紙で解く問題演習</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="js/logic.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title">紙で解く問題演習</h1>
+    <div id="file-badge" class="file-badge" hidden></div>
+  </header>
+
+  <main class="app-main">
+    <section id="screen-load" class="screen">
+      <div class="card">
+        <h2>問題ファイルを読み込む</h2>
+        <p>問題データ入りのJSONファイルを選択するか、下の枠にドラッグ＆ドロップしてください。</p>
+        <div id="drop-zone" class="drop-zone">
+          <input type="file" id="file-input" class="visually-hidden" accept=".json,application/json">
+          <label for="file-input" class="btn btn-primary btn-large">ファイルを選択</label>
+          <p class="hint">またはファイルをここにドロップ</p>
+        </div>
+        <div id="load-messages" class="messages"></div>
+        <div class="sample-area">
+          <button type="button" id="btn-sample" class="btn btn-ghost">サンプル問題で試す</button>
+          <a href="samples/sample_A.json" download class="link">サンプルJSONをダウンロード</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-setup" class="screen" hidden>
+      <div class="card">
+        <h2>今回の勉強時間</h2>
+        <dl id="file-summary" class="summary-grid"></dl>
+        <div id="setup-warnings" class="messages"></div>
+        <form id="setup-form" class="setup-form" novalidate>
+          <label for="limit-minutes">必要時間（分）</label>
+          <input type="number" id="limit-minutes" min="1" max="600" step="1" value="30" required>
+          <button type="submit" class="btn btn-primary">出題を作成</button>
+        </form>
+        <div id="plan-area" class="plan-area"></div>
+        <div class="actions">
+          <button type="button" id="btn-start" class="btn btn-primary btn-large" hidden>セッション開始</button>
+          <button type="button" id="btn-reshuffle" class="btn" hidden>同程度の問題の並びを再抽選</button>
+          <button type="button" id="btn-download-setup" class="btn" hidden>更新版JSONをダウンロード</button>
+          <button type="button" id="btn-change-file" class="btn btn-ghost">別のファイルを読み込む</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-session" class="screen" hidden>
+      <div class="session-bar">
+        <span id="session-mode" class="mode-label" hidden>再挑戦</span>
+        <div class="timer-block">
+          <span class="timer-label">経過</span>
+          <span id="timer-elapsed" class="timer">00:00</span>
+        </div>
+        <div class="timer-block">
+          <span class="timer-label">残り</span>
+          <span id="timer-remaining" class="timer">--:--</span>
+        </div>
+        <div class="timer-block">
+          <span class="timer-label">予定</span>
+          <span id="timer-planned" class="timer timer-small">--:--</span>
+        </div>
+        <div class="session-bar-actions">
+          <button type="button" id="btn-pause" class="btn">一時停止</button>
+          <button type="button" id="btn-end" class="btn btn-danger">セッション終了</button>
+        </div>
+      </div>
+
+      <div class="session-layout">
+        <nav id="question-nav" class="question-nav" aria-label="問題一覧"></nav>
+
+        <article class="card question-card">
+          <div class="question-header">
+            <span id="question-number" class="question-number"></span>
+            <span id="question-meta" class="meta"></span>
+          </div>
+          <div id="question-text" class="math-text question-text"></div>
+
+          <button type="button" id="btn-reveal" class="btn btn-primary btn-large">答え・解説を見る</button>
+
+          <div id="answer-area" class="answer-area" hidden>
+            <h3>答え</h3>
+            <div id="answer-text" class="math-text"></div>
+            <h3>解説</h3>
+            <div id="explanation-text" class="math-text"></div>
+          </div>
+
+          <div class="grade-area">
+            <p class="grade-title">自己採点 <span id="current-result" class="current-result"></span></p>
+            <div class="grade-buttons">
+              <button type="button" class="btn btn-grade grade-correct" data-result="correct">正解</button>
+              <button type="button" class="btn btn-grade grade-incorrect" data-result="incorrect">不正解</button>
+              <button type="button" class="btn btn-grade grade-skipped" data-result="skipped">未回答</button>
+            </div>
+            <p class="hint">正解・不正解は答えを表示した後に選べます。</p>
+          </div>
+
+          <div id="all-graded" class="message message-info" hidden>
+            <p>すべての問題を採点しました。</p>
+            <button type="button" id="btn-end-inline" class="btn btn-primary">セッションを終了して結果を見る</button>
+          </div>
+
+          <div class="nav-buttons">
+            <button type="button" id="btn-prev" class="btn">前の問題</button>
+            <button type="button" id="btn-next" class="btn">次の問題</button>
+          </div>
+
+          <p class="hint shortcut-hint">キーボード: Space / Enter＝答え表示、1＝正解、2＝不正解、3＝未回答、← →＝問題移動、P＝一時停止</p>
+        </article>
+      </div>
+
+      <div id="pause-overlay" class="overlay" hidden>
+        <div class="overlay-box">
+          <p class="overlay-title">一時停止中</p>
+          <p class="hint">停止中の時間は実測時間に含まれません。問題は再開するまで非表示になります。</p>
+          <button type="button" id="btn-resume" class="btn btn-primary btn-large">再開</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-result" class="screen" hidden>
+      <div class="card">
+        <h2>セッション結果</h2>
+        <div id="result-mode-note" class="message message-info" hidden></div>
+        <div id="result-stats" class="result-stats"></div>
+        <div id="result-time" class="result-time"></div>
+        <div class="table-wrap">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>順</th>
+                <th>ID</th>
+                <th>結果</th>
+                <th>通算（正解/挑戦）</th>
+                <th>予測正答率</th>
+              </tr>
+            </thead>
+            <tbody id="result-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="save-notice">
+          <p id="save-status" class="save-status"></p>
+          <p class="hint">結果はまだブラウザー内にしかありません。「更新版JSONをダウンロード」を押し、保存されたファイルを次回読み込んでください。ブラウザーの設定によっては「ファイル名 (1).json」のように名前が変わることがあります。</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="btn-download" class="btn btn-primary btn-large">更新版JSONをダウンロード</button>
+          <button type="button" id="btn-retry" class="btn">間違えた問題に再挑戦</button>
+          <button type="button" id="btn-new-session" class="btn">新しいセッション</button>
+          <button type="button" id="btn-change-file-result" class="btn btn-ghost">別のファイルを読み込む</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>データはブラウザー内だけで処理され、外部に送信されません。</p>
+  </footer>
+</body>
+</html>
