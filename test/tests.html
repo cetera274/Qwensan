@@ -1,0 +1,34 @@
+<!-- File: tests/tests.html -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ロジックテスト</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 2rem;
+      line-height: 1.6;
+    }
+    .pass {
+      color: #1a7f37;
+    }
+    .fail {
+      color: #cf222e;
+      font-weight: bold;
+    }
+    #summary {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>ロジックテスト</h1>
+  <p id="summary"></p>
+  <ul id="results"></ul>
+  <script src="../js/logic.js"></script>
+  <script src="tests.js"></script>
+</body>
+</html>
